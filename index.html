@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy 17th Birthday 🎂✨</title>
+  <meta name="description" content="A magical 17th birthday surprise made with all the love in the world."/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&family=Satisfy&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Extra styles only for the home page upgrade ── */
+
+    body {
+      background: linear-gradient(135deg, #0d0015 0%, #1a0030 35%, #0d0015 70%, #1a0025 100%);
+      overflow-x: hidden;
+    }
+
+    /* ── Confetti canvas ── */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* ── Petal canvas override (keep it) ── */
+    #petal-canvas { z-index: 5; }
+
+    /* ── Starfield ── */
+    .starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle linear infinite;
+    }
+
+    /* ── Nav override for dark bg ── */
+    nav {
+      background: rgba(20, 0, 40, 0.7);
+      border-bottom: 1px solid rgba(255, 105, 180, 0.3);
+    }
+    nav a { color: #ff9ede; }
+    nav a:hover, nav a.active {
+      background: linear-gradient(135deg, #ff69b4, #e91e8c);
+      color: white;
+    }
+
+    /* ── Hero override ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 5rem;
+      position: relative;
+      background: transparent;
+    }
+    .hero::before { display: none; }
+
+    /* ── Badge "17" ── */
+    .age-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 120px; height: 120px;
+      margin-bottom: 1.2rem;
+      animation: badgePop 1s cubic-bezier(0.34,1.56,0.64,1) forwards, badgeFloat 4s ease-in-out 1s infinite;
+      opacity: 0;
+    }
+    .age-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .age-badge .num {
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffd700, #ff69b4, #ffd700);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 2.5s linear infinite;
+      line-height: 1;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.6));
+    }
+
+    /* ── Main heading ── */
+    .title-main {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      background: linear-gradient(135deg, #ff9ede 0%, #ffd700 40%, #ff69b4 70%, #ffe0f5 100%);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 3s linear infinite, fadeSlideDown 1.2s ease 0.3s forwards;
+      opacity: 0;
+      line-height: 1.2;
+      filter: drop-shadow(0 0 30px rgba(255, 105, 180, 0.5));
+    }
+
+    /* ── "Happy" sparkle line ── */
+    .sparkle-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0.3rem 0;
+      animation: fadeSlideDown 1.2s ease 0.2s forwards;
+      opacity: 0;
+    }
+    .sparkle-row span {
+      font-size: 1.6rem;
+      animation: sparkleRotate 2s ease-in-out infinite;
+    }
+    .sparkle-row span:nth-child(2) { animation-delay: 0.3s; }
+    .sparkle-row span:nth-child(3) { animation-delay: 0.6s; }
+
+    /* ── Name / subtitle ── */
+    .title-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      color: #ffc0e0;
+      text-shadow: 0 0 20px rgba(255,150,220,0.6), 0 0 60px rgba(255,100,180,0.3);
+      animation: fadeSlideUp 1.2s ease 0.6s forwards;
+      opacity: 0;
+      margin-top: 0.2rem;
+    }
+
+    .title-sub {
+      font-family: 'Satisfy', cursive;
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      color: #e0a8cc;
+      margin: 0.4rem 0 1.2rem;
+      letter-spacing: 2px;
+      animation: fadeSlideUp 1.2s ease 0.8s forwards;
+      opacity: 0;
+    }
+
+    /* ── Glowing divider ── */
+    .glow-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.2rem auto 1.8rem;
+      animation: fadeSlideUp 1.2s ease 1s forwards;
+      opacity: 0;
+    }
+    .glow-divider .line {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, transparent, #ff69b4, transparent);
+      box-shadow: 0 0 10px #ff69b4;
+      border-radius: 2px;
+    }
+    .glow-divider .icons { display: flex; gap: 0.4rem; }
+    .glow-divider .icons span {
+      font-size: 1.3rem;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .glow-divider .icons span:nth-child(2) { animation-delay: 0.3s; }
+    .glow-divider .icons span:nth-child(3) { animation-delay: 0.6s; }
+
+    /* ── Card ── */
+    .hero-para {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 182, 193, 0.25);
+      color: #f0d0e8;
+      box-shadow: 0 8px 40px rgba(255, 105, 180, 0.2), inset 0 1px 0 rgba(255,255,255,0.07);
+      animation: fadeSlideUp 1.2s ease 1.2s forwards;
+      opacity: 0;
+    }
+
+    /* ── Balloons ── */
+    .balloons-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      align-items: flex-end;
+      margin: 1.5rem 0;
+      animation: fadeSlideUp 1.2s ease 1.4s forwards;
+      opacity: 0;
+    }
+    .balloon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: default;
+    }
+    .balloon-body {
+      width: 48px; height: 62px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      position: relative;
+      box-shadow: inset -8px -8px 16px rgba(0,0,0,0.2), 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+    .balloon-body:hover { transform: scale(1.15) translateY(-6px); }
+    .balloon-body::after {
+      content: '';
+      position: absolute;
+      top: 14%; left: 22%;
+      width: 22%; height: 18%;
+      background: rgba(255,255,255,0.45);
+      border-radius: 50%;
+      transform: rotate(-30deg);
+    }
+    .balloon-knot {
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+    }
+    .balloon-string {
+      width: 1.5px;
+      height: 40px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 1px;
+    }
+
+    .b1 .balloon-body { background: linear-gradient(135deg, #ff6b9d, #ff4081); }
+    .b1 .balloon-knot { border-top: 6px solid #ff4081; }
+    .b2 .balloon-body { background: linear-gradient(135deg, #ffd700, #ff9800); }
+    .b2 .balloon-knot { border-top: 6px solid #ff9800; }
+    .b3 .balloon-body { background: linear-gradient(135deg, #b44fff, #7b1fff); }
+    .b3 .balloon-knot { border-top: 6px solid #7b1fff; }
+    .b4 .balloon-body { background: linear-gradient(135deg, #ff9ede, #e91e8c); }
+    .b4 .balloon-knot { border-top: 6px solid #e91e8c; }
+    .b5 .balloon-body { background: linear-gradient(135deg, #00e5ff, #0091ea); }
+    .b5 .balloon-knot { border-top: 6px solid #0091ea; }
+
+    .b1 { animation: balloonSway 3s ease-in-out infinite; }
+    .b2 { animation: balloonSway 3.5s ease-in-out 0.5s infinite; }
+    .b3 { animation: balloonSway 2.8s ease-in-out 1s infinite; }
+    .b4 { animation: balloonSway 3.2s ease-in-out 0.3s infinite; }
+    .b5 { animation: balloonSway 3.8s ease-in-out 0.7s infinite; }
+
+    /* ── Button override ── */
+    .btn-surprise {
+      background: linear-gradient(135deg, #ff69b4, #e91e8c, #ff69b4);
+      background-size: 200% auto;
+      animation: shimmerBg 2.5s linear infinite, fadeSlideUp 1.2s ease 1.6s forwards, heartbeat 2.5s ease-in-out 2s infinite;
+      opacity: 0;
+      border: none;
+      box-shadow: 0 0 20px rgba(255, 105, 180, 0.5), 0 6px 30px rgba(255,70,150,0.4);
+    }
+    .btn-surprise:hover {
+      transform: translateY(-5px) scale(1.06);
+      box-shadow: 0 0 40px rgba(255, 105, 180, 0.8), 0 12px 40px rgba(255,50,130,0.5);
+    }
+
+    /* ── Cake emoji float ── */
+    .cake-float {
+      font-size: 3.5rem;
+      display: inline-block;
+      animation: cakeFloat 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 20px rgba(255,200,100,0.6));
+      margin-bottom: 0.5rem;
+    }
+
+    /* ── Music bar override ── */
+    .music-bar {
+      background: rgba(20, 0, 40, 0.7);
+      border: 1px solid rgba(255, 105, 180, 0.3);
+    }
+    .music-label { color: #ff9ede; }
+
+    /* ── Keyframes ── */
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmerText {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes shimmerBg {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes badgePop {
+      from { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+      to   { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0) rotate(2deg); }
+      50%       { transform: translateY(-10px) rotate(-2deg); }
+    }
+    @keyframes balloonSway {
+      0%, 100% { transform: rotate(-5deg); }
+      50%       { transform: rotate(5deg); }
+    }
+    @keyframes cakeFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50%       { transform: translateY(-12px) scale(1.05); }
+    }
+    @keyframes sparkleRotate {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50%       { transform: scale(1.3) rotate(20deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.1; transform: scale(0.8); }
+      50%       { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Starfield -->
+  <div class="starfield" id="starfield"></div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Floating petals canvas (from script.js) -->
+  <canvas id="petal-canvas"></canvas>
+
+  <!-- Floating hearts backdrop -->
+  <div class="hearts-bg"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html" class="active">🏠 Home</a>
+    <a href="photos.html">📷 Photos</a>
+    <a href="message.html">💌 Message</a>
+    <a href="memories.html">🎬 Memories</a>
+  </nav>
+
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <!-- Music Player Bar -->
+  <div class="music-bar">
+    <button class="music-btn" id="music-btn" title="Play/Pause">▶️</button>
+    <span class="music-label">♫ Our Song</span>
+    <div class="music-waves" style="display:none;">
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+      <div class="wave-bar"></div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+
+    <!-- Sparkle row -->
+    <div class="sparkle-row">
+      <span>✨</span><span>🌟</span><span>✨</span>
+    </div>
+
+    <!-- Animated Badge "17" -->
+    <div class="age-badge">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffd700"/>
+            <stop offset="50%" stop-color="#ff69b4"/>
+            <stop offset="100%" stop-color="#ffd700"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" stroke="url(#goldGrad)" stroke-width="3" fill="rgba(255,215,0,0.06)"/>
+        <circle cx="60" cy="60" r="50" stroke="rgba(255,105,180,0.4)" stroke-width="1.5" fill="rgba(255,105,180,0.05)"/>
+        <g stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.6">
+          <line x1="60" y1="4" x2="60" y2="14"/>
+          <line x1="60" y1="106" x2="60" y2="116"/>
+          <line x1="4" y1="60" x2="14" y2="60"/>
+          <line x1="106" y1="60" x2="116" y2="60"/>
+          <line x1="18" y1="18" x2="25" y2="25"/>
+          <line x1="95" y1="95" x2="102" y2="102"/>
+          <line x1="102" y1="18" x2="95" y2="25"/>
+          <line x1="25" y1="95" x2="18" y2="102"/>
+        </g>
+      </svg>
+      <span class="num">17</span>
+    </div>
+
+    <!-- Main heading -->
+    <h1 class="title-main">Happy Birthday</h1>
+
+    <!-- Floating cake -->
+    <div class="cake-float">🎂</div>
+
+    <!-- Her special name -->
+    <p class="title-name">My Phulo Rani 🌸</p>
+
+    <!-- Sub heading -->
+    <p class="title-sub">🎀 You are turning 17 — and you shine brighter than ever 🎀</p>
+
+    <!-- Glowing divider -->
+    <div class="glow-divider">
+      <div class="line"></div>
+      <div class="icons"><span>🌸</span><span>💖</span><span>🌸</span></div>
+      <div class="line"></div>
+    </div>
+
+    <!-- Balloons -->
+    <div class="balloons-row">
+      <div class="balloon b1"><div class="balloon-body"></div><div class="balloon-knot"></div><div class="balloon-string"></div></div>
+      <div class="balloon b2"><div class="balloon-body"></div><div class="balloon-knot"></div><div class="balloon-string"></div></div>
+      <div class="balloon b3"><div class="balloon-body"></div><div class="balloon-knot"></div><div class="balloon-string"></div></div>
+      <div class="balloon b4"><div class="balloon-body"></div><div class="balloon-knot"></div><div class="balloon-string"></div></div>
+      <div class="balloon b5"><div class="balloon-body"></div><div class="balloon-knot"></div><div class="balloon-string"></div></div>
+    </div>
+
+    <!-- Birthday paragraph -->
+    <p class="hero-para">
+      17 saal pehle aaj ke din duniya ki sabse khoobsurat ladki aayi thi —<br/>
+      aur tab se meri duniya mein ek alag hi roshni aa gayi. 🌟<br/><br/>
+      Teri muskaan meri sabse badi khushi hai,<br/>
+      teri aankhon mein mera poora aasmaan hai. 💫<br/><br/>
+      Har janam ke baad bhi main tujhe hi chunna chahta hoon. ❤️<br/>
+      <strong style="color:#ffd700; font-style:normal;">Happy 17th Birthday, meri jaan! 🎉✨🎂</strong>
+    </p>
+
+    <!-- CTA Button -->
+    <a href="photos.html" class="btn-surprise">
+      <span>🎁</span> Dekho Apna Surprise
+    </a>
+
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    /* ── Starfield ── */
+    (function() {
+      const sf = document.getElementById('starfield');
+      for (let i = 0; i < 160; i++) {
+        const s = document.createElement('div');
+        s.className = 'star';
+        const size = Math.random() * 2.5 + 0.5;
+        s.style.cssText = `
+          width:${size}px; height:${size}px;
+          top:${Math.random()*100}%;
+          left:${Math.random()*100}%;
+          animation-duration:${1.5 + Math.random()*3}s;
+          animation-delay:${Math.random()*4}s;
+          opacity:${Math.random()*0.6};
+        `;
+        sf.appendChild(s);
+      }
+    })();
+
+    /* ── Confetti ── */
+    (function() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      let W, H, pieces = [];
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const COLORS = ['#ff69b4','#ffd700','#b44fff','#00e5ff','#ff4081','#ffc0cb','#ffe082','#ce93d8'];
+
+      function spawn() {
+        pieces.push({
+          x: Math.random() * W,
+          y: -10,
+          r: 3 + Math.random() * 5,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          vx: (Math.random() - 0.5) * 2,
+          vy: 1.5 + Math.random() * 2.5,
+          rot: Math.random() * Math.PI * 2,
+          rotV: (Math.random() - 0.5) * 0.1,
+          shape: Math.random() > 0.4 ? 'rect' : 'circle',
+          alpha: 0.8 + Math.random() * 0.2,
+          life: 1,
+        });
+      }
+
+      let frame = 0;
+      function loop() {
+        ctx.clearRect(0, 0, W, H);
+        frame++;
+        if (frame % 3 === 0) spawn();
+        if (pieces.length > 200) pieces.splice(0, pieces.length - 200);
+
+        pieces.forEach((p, i) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.rotV;
+          p.vx += (Math.random() - 0.5) * 0.05;
+
+          if (p.y > H + 20) { pieces.splice(i, 1); return; }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha * (1 - p.y / H * 0.3);
+          ctx.fillStyle = p.color;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          if (p.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2);
+          }
+          ctx.restore();
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+  </script>
+</body>
+</html>

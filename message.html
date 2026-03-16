@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Special Message 💌</title>
+  <meta name="description" content="A love letter written just for you."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .rose-decor {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      letter-spacing: 0.5rem;
+      margin-bottom: 1rem;
+      display: block;
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .letter-from {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.6rem;
+      color: var(--pink-hot);
+      margin-top: 1.5rem;
+      display: block;
+    }
+
+    .message-section .page-title {
+      margin-bottom: 3rem;
+    }
+
+    /* Animated envelope intro */
+    .envelope-icon {
+      font-size: 5rem;
+      display: block;
+      margin: 0 auto 1.5rem;
+      animation: fadeInDown 1s ease, float 4s ease-in-out infinite 1s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    /* stars sparkle */
+    .sparkle {
+      display: inline-block;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.7); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="petal-canvas"></canvas>
+  <div class="hearts-bg"></div>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="photos.html">📷 Photos</a>
+    <a href="message.html" class="active">💌 Message</a>
+    <a href="memories.html">🎬 Memories</a>
+  </nav>
+
+  <audio id="bg-music" loop><source src="song.mp3" type="audio/mpeg"/></audio>
+
+  <div class="music-bar">
+    <button class="music-btn" id="music-btn">▶️</button>
+    <span class="music-label">♫ Our Song</span>
+    <div class="music-waves" style="display:none;">
+      <div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div>
+    </div>
+  </div>
+
+  <section class="message-section">
+
+    <span class="envelope-icon">💌</span>
+
+    <h1 class="page-title">A Letter For You</h1>
+
+    <div class="divider" style="margin-bottom:2.5rem;">
+      <hr/><span>🌸</span><span>❤️</span><span>🌸</span><hr/>
+    </div>
+
+    <!-- Love Letter Card -->
+    <div class="letter-card">
+      <span class="rose-decor">🌹 🌸 🥀 🌸 🌹</span>
+
+      <p class="letter-text">
+        You are my happiness, my peace and my favorite person.<br/><br/>
+        Every moment with you is special for me.<br/><br/>
+        I promise to always make you smile<br/>
+        and stand by you through everything.<br/><br/>
+        Thank you for being in my life.<br/><br/>
+        Once again, Happy Birthday My <em>Phulo Rani</em> ❤️
+      </p>
+
+      <span class="letter-from">With All My Love ❤️</span>
+    </div>
+
+    <!-- Next page button -->
+    <a href="memories.html" class="btn-surprise" style="margin-top:3.5rem;">
+      <span>🎬</span> See Our Memories
+    </a>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

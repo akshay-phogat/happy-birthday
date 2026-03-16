@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Photos 💕</title>
+  <meta name="description" content="A beautiful photo gallery with heart-shaped frames."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .heart-photo-wrap {
+      width: 270px;
+      height: 255px;
+      margin: 0 auto;
+      position: relative;
+      filter: drop-shadow(0 8px 20px rgba(255,105,180,0.45));
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+    .heart-photo-wrap:hover {
+      filter: drop-shadow(0 14px 32px rgba(255,105,180,0.75));
+      transform: scale(1.07) rotate(-1.5deg);
+    }
+    .heart-photo-wrap svg {
+      width: 100%; height: 100%;
+      position: absolute; top: 0; left: 0; z-index: 1;
+    }
+    .heart-photo-wrap .inner-img {
+      width: 76%; height: 70%;
+      object-fit: cover;
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+    .photo-caption {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.93rem;
+      font-style: italic;
+      color: #b5558c;
+      margin-top: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="petal-canvas"></canvas>
+  <div class="hearts-bg"></div>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="photos.html" class="active">📷 Photos</a>
+    <a href="message.html">💌 Message</a>
+    <a href="memories.html">🎬 Memories</a>
+  </nav>
+
+  <audio id="bg-music" loop><source src="song.mp3" type="audio/mpeg"/></audio>
+  <div class="music-bar">
+    <button class="music-btn" id="music-btn">▶️</button>
+    <span class="music-label">♫ By My Side</span>
+    <div class="music-waves" style="display:none;">
+      <div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <h1 class="page-title">Our Beautiful Moments 💕</h1>
+    <p class="page-subtitle">Every photo tells a story written in love</p>
+
+    <div class="photo-grid" id="photo-grid">
+
+      <!-- Photo 1 -->
+      <div class="photo-card">
+        <div class="heart-photo-wrap">
+          <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ffd6e7"/>
+                <stop offset="100%" style="stop-color:#ff69b4"/>
+              </linearGradient>
+              <filter id="gf1"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M100 170 C55 140 5 107 5 64 C5 33 30 13 58 13 C74 13 90 22 100 34 C110 22 126 13 142 13 C170 13 195 33 195 64 C195 107 145 140 100 170Z" fill="url(#hg1)" opacity="0.5" filter="url(#gf1)"/>
+            <path d="M100 167 C58 137 10 105 10 64 C10 34 34 15 60 15 C76 15 91 24 100 36 C109 24 124 15 140 15 C166 15 190 34 190 64 C190 105 142 137 100 167Z" fill="none" stroke="#ff69b4" stroke-width="3.5"/>
+          </svg>
+          <img src="photo1.jpg" alt="My Love" class="inner-img"/>
+        </div>
+        <p class="photo-caption">My cute smile ❤️</p>
+      </div>
+
+      <!-- Photo 2 -->
+      <div class="photo-card">
+        <div class="heart-photo-wrap">
+          <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ffd6e7"/>
+                <stop offset="100%" style="stop-color:#ff69b4"/>
+              </linearGradient>
+              <filter id="gf2"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M100 170 C55 140 5 107 5 64 C5 33 30 13 58 13 C74 13 90 22 100 34 C110 22 126 13 142 13 C170 13 195 33 195 64 C195 107 145 140 100 170Z" fill="url(#hg2)" opacity="0.5" filter="url(#gf2)"/>
+            <path d="M100 167 C58 137 10 105 10 64 C10 34 34 15 60 15 C76 15 91 24 100 36 C109 24 124 15 140 15 C166 15 190 34 190 64 C190 105 142 137 100 167Z" fill="none" stroke="#ff69b4" stroke-width="3.5"/>
+          </svg>
+          <img src="photo2.jpg" alt="My Love" class="inner-img"/>
+        </div>
+        <p class="photo-caption">Always so beautiful 🌸</p>
+      </div>
+
+      <!-- Photo 3 -->
+      <div class="photo-card">
+        <div class="heart-photo-wrap">
+          <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hg3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ffd6e7"/>
+                <stop offset="100%" style="stop-color:#ff69b4"/>
+              </linearGradient>
+              <filter id="gf3"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M100 170 C55 140 5 107 5 64 C5 33 30 13 58 13 C74 13 90 22 100 34 C110 22 126 13 142 13 C170 13 195 33 195 64 C195 107 145 140 100 170Z" fill="url(#hg3)" opacity="0.5" filter="url(#gf3)"/>
+            <path d="M100 167 C58 137 10 105 10 64 C10 34 34 15 60 15 C76 15 91 24 100 36 C109 24 124 15 140 15 C166 15 190 34 190 64 C190 105 142 137 100 167Z" fill="none" stroke="#ff69b4" stroke-width="3.5"/>
+          </svg>
+          <img src="photo3.jpg" alt="My Love" class="inner-img"/>
+        </div>
+        <p class="photo-caption">You light up my world 💕</p>
+      </div>
+
+      <!-- Photo 4 -->
+      <div class="photo-card">
+        <div class="heart-photo-wrap">
+          <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hg4" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ffd6e7"/>
+                <stop offset="100%" style="stop-color:#ff69b4"/>
+              </linearGradient>
+              <filter id="gf4"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M100 170 C55 140 5 107 5 64 C5 33 30 13 58 13 C74 13 90 22 100 34 C110 22 126 13 142 13 C170 13 195 33 195 64 C195 107 145 140 100 170Z" fill="url(#hg4)" opacity="0.5" filter="url(#gf4)"/>
+            <path d="M100 167 C58 137 10 105 10 64 C10 34 34 15 60 15 C76 15 91 24 100 36 C109 24 124 15 140 15 C166 15 190 34 190 64 C190 105 142 137 100 167Z" fill="none" stroke="#ff69b4" stroke-width="3.5"/>
+          </svg>
+          <img src="photo4.jpg" alt="My Love" class="inner-img"/>
+        </div>
+        <p class="photo-caption">Good morning sunshine ☀️</p>
+      </div>
+
+      <!-- Photo 5 -->
+      <div class="photo-card">
+        <div class="heart-photo-wrap">
+          <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hg5" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ffd6e7"/>
+                <stop offset="100%" style="stop-color:#ff69b4"/>
+              </linearGradient>
+              <filter id="gf5"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M100 170 C55 140 5 107 5 64 C5 33 30 13 58 13 C74 13 90 22 100 34 C110 22 126 13 142 13 C170 13 195 33 195 64 C195 107 145 140 100 170Z" fill="url(#hg5)" opacity="0.5" filter="url(#gf5)"/>
+            <path d="M100 167 C58 137 10 105 10 64 C10 34 34 15 60 15 C76 15 91 24 100 36 C109 24 124 15 140 15 C166 15 190 34 190 64 C190 105 142 137 100 167Z" fill="none" stroke="#ff69b4" stroke-width="3.5"/>
+          </svg>
+          <img src="photo5.jpg" alt="My Love" class="inner-img"/>
+        </div>
+        <p class="photo-caption">The most gorgeous girl 🖤✨</p>
+      </div>
+
+      <!-- Photo 6 -->
+      <div class="photo-card">
+        <div class="heart-photo-wrap">
+          <svg viewBox="0 0 200 185" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hg6" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ffd6e7"/>
+                <stop offset="100%" style="stop-color:#ff69b4"/>
+              </linearGradient>
+              <filter id="gf6"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M100 170 C55 140 5 107 5 64 C5 33 30 13 58 13 C74 13 90 22 100 34 C110 22 126 13 142 13 C170 13 195 33 195 64 C195 107 145 140 100 170Z" fill="url(#hg6)" opacity="0.5" filter="url(#gf6)"/>
+            <path d="M100 167 C58 137 10 105 10 64 C10 34 34 15 60 15 C76 15 91 24 100 36 C109 24 124 15 140 15 C166 15 190 34 190 64 C190 105 142 137 100 167Z" fill="none" stroke="#ff69b4" stroke-width="3.5"/>
+          </svg>
+          <img src="photo6.jpg" alt="My Love" class="inner-img"/>
+        </div>
+        <p class="photo-caption">Forever in my heart 💖</p>
+      </div>
+
+    </div>
+
+    <a href="message.html" class="btn-surprise" style="margin-top:3rem;">
+      <span>💌</span> Read Your Special Message
+    </a>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Memories 🎬</title>
+  <meta name="description" content="Our beautiful memories together."/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* Glowing hearts rings */
+    .glow-hearts-ring {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin: 1.5rem auto;
+      flex-wrap: wrap;
+    }
+
+    .glow-heart {
+      font-size: 1.6rem;
+      animation: glowBeat 2s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(255,105,180,0.8));
+    }
+
+    .glow-heart:nth-child(2) { animation-delay: 0.3s; }
+    .glow-heart:nth-child(3) { animation-delay: 0.6s; }
+    .glow-heart:nth-child(4) { animation-delay: 0.9s; }
+    .glow-heart:nth-child(5) { animation-delay: 1.2s; }
+    .glow-heart:nth-child(6) { animation-delay: 1.5s; }
+    .glow-heart:nth-child(7) { animation-delay: 1.8s; }
+
+    @keyframes glowBeat {
+      0%, 100% { transform: scale(1);    filter: drop-shadow(0 0 6px rgba(255,105,180,0.7)); }
+      50%       { transform: scale(1.25); filter: drop-shadow(0 0 16px rgba(255,105,180,1)); }
+    }
+
+    /* Upload area */
+    .upload-area {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .video-hint {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.88rem;
+      color: #b5558c;
+      margin-top: 0.8rem;
+      opacity: 0.8;
+    }
+
+    /* Footer credit */
+    .footer-credit {
+      margin-top: 3rem;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--pink-deep);
+      text-shadow: 0 2px 15px rgba(255,105,180,0.5);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    /* Section divider hearts */
+    .heart-wave {
+      color: var(--pink-hot);
+      font-size: 1.1rem;
+      letter-spacing: 0.3rem;
+      display: block;
+      margin: 1rem 0 2rem;
+      animation: pulse 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="petal-canvas"></canvas>
+  <div class="hearts-bg"></div>
+
+  <nav>
+    <a href="index.html">🏠 Home</a>
+    <a href="photos.html">📷 Photos</a>
+    <a href="message.html">💌 Message</a>
+    <a href="memories.html" class="active">🎬 Memories</a>
+  </nav>
+
+  <audio id="bg-music" loop><source src="song.mp3" type="audio/mpeg"/></audio>
+
+  <div class="music-bar">
+    <button class="music-btn" id="music-btn">▶️</button>
+    <span class="music-label">♫ Our Song</span>
+    <div class="music-waves" style="display:none;">
+      <div class="wave-bar"></div><div class="wave-bar"></div>
+      <div class="wave-bar"></div><div class="wave-bar"></div>
+    </div>
+  </div>
+
+  <section class="memories-section">
+
+    <!-- Glowing hearts -->
+    <div class="glow-hearts-ring">
+      <span class="glow-heart">❤️</span>
+      <span class="glow-heart">💕</span>
+      <span class="glow-heart">💖</span>
+      <span class="glow-heart">💗</span>
+      <span class="glow-heart">💝</span>
+      <span class="glow-heart">💓</span>
+      <span class="glow-heart">❤️</span>
+    </div>
+
+    <h1 class="page-title">Our Beautiful Memories</h1>
+    <span class="heart-wave">❤️ • 💕 • 🌸 • 💕 • ❤️</span>
+
+    <!-- Video 1 -->
+    <div class="upload-area">
+      <p class="page-subtitle" style="margin-bottom:0.8rem;">🎬 Special Video 1</p>
+      <div class="video-wrapper">
+        <video controls playsinline style="width:100%;display:block;max-height:480px;object-fit:contain;background:#1a0010;">
+          <source src="video1.mp4" type="video/mp4"/>
+          <source src="video1.mov" type="video/quicktime"/>
+          <p style="color:#ff69b4;padding:2rem;">Video load nahi hui. Check karo ki <strong>video1.mp4</strong> folder mein hai.</p>
+        </video>
+      </div>
+    </div>
+
+    <!-- Video 2 -->
+    <div class="upload-area" style="margin-top:2.5rem;">
+      <p class="page-subtitle" style="margin-bottom:0.8rem;">🎬 Special Video 2</p>
+      <div class="video-wrapper">
+        <video controls playsinline style="width:100%;display:block;max-height:480px;object-fit:contain;background:#1a0010;">
+          <source src="video2.mp4" type="video/mp4"/>
+          <source src="video2.mov" type="video/quicktime"/>
+          <p style="color:#ff69b4;padding:2rem;">Video load nahi hui. Check karo ki <strong>video2.mp4</strong> folder mein hai.</p>
+        </video>
+      </div>
+    </div>
+
+    <p class="page-subtitle" style="margin-top:1.5rem;">
+      Every second with you is a treasure I keep forever 🌸
+    </p>
+
+    <!-- More glowing hearts -->
+    <div class="glow-hearts-ring" style="margin-top:1.5rem;">
+      <span class="glow-heart">🌸</span>
+      <span class="glow-heart">💖</span>
+      <span class="glow-heart">🌺</span>
+      <span class="glow-heart">💖</span>
+      <span class="glow-heart">🌸</span>
+    </div>
+
+    <!-- Back to start -->
+    <a href="index.html" class="btn-surprise" style="margin-top:2rem;">
+      <span>🏠</span> Back to Home
+    </a>
+
+    <!-- Footer credit -->
+    <p class="footer-credit">Made with love by Jugnu ❤️</p>
+
+  </section>
+
+  <script src="script.js"></script>
+  <script>
+    // Custom glowing video upload for memories page
+    const placeholder = document.getElementById('video-placeholder');
+    if (placeholder) {
+      placeholder.addEventListener('click', () => {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'video/*';
+        input.onchange = (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          const video = document.createElement('video');
+          video.src = url;
+          video.controls = true;
+          video.style.cssText = 'width:100%;display:block;max-height:480px;object-fit:contain;background:#000;';
+          placeholder.replaceWith(video);
+        };
+        input.click();
+      });
+    }
+  </script>
+</body>
+</html>
